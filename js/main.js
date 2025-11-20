@@ -1,192 +1,11 @@
-// PRODUCTOS
-const productos = [
-    // Decoracion
-    {
-        id: "florero-arak",
-        titulo: "Florero Arak",
-        imagen: "./imagenes/deco/florero-arak.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 15000
-    },
-    {
-        id: "florero-fara",
-        titulo: "Florero Fara",
-        imagen: "./imagenes/deco/florero-fara.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 18000
-    },
-    {
-        id: "florero-milano",
-        titulo: "Florero Milano",
-        imagen: "./imagenes/deco/florero-milano.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 20000
-    },
-    {
-        id: "florero-tera",
-        titulo: "Florero Tera",
-        imagen: "./imagenes/deco/florero-tera.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 21000
-    },
-    {
-        id: "jarron-hima",
-        titulo: "Jarron Hima",
-        imagen: "./imagenes/deco/jarron-hima.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 18000
-    },
-    {
-        id: "lampara-glow",
-        titulo: "Lámpara Glow",
-        imagen: "./imagenes/deco/lampara-glow.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 33000
-    },
-    {
-        id: "reloj-arena",
-        titulo: "Reloj Arena",
-        imagen: "./imagenes/deco/reloj-arena.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 12000
-    },
-    {
-        id: "vela",
-        titulo: "Vela",
-        imagen: "./imagenes/deco/vela.jpg",
-        categoria: {
-            nombre: "Deco",
-            id: "deco"
-        },
-        precio: 10000
-    },
+let productos = [];
 
-    // Bazar
-    {
-        id: "colador",
-        titulo: "Colador",
-        imagen: "./imagenes/bazar/colador.jpg",
-        categoria: {
-            nombre: "Bazar",
-            id: "bazar"
-        },
-        precio: 8000
-    },
-    {
-        id: "copa-fera",
-        titulo: "Copa Fera",
-        imagen: "./imagenes/bazar/copa-fera.jpg",
-        categoria: {
-            nombre: "Bazar",
-            id: "bazar"
-        },
-        precio: 5000
-    },
-    {
-        id: "platos-yure",
-        titulo: "Platos Yure",
-        imagen: "./imagenes/bazar/platos-yure.jpg",
-        categoria: {
-            nombre: "Bazar",
-            id: "bazar"
-        },
-        precio: 15000
-    },
-    {
-        id: "tabla-madera",
-        titulo: "Tabla Madera",
-        imagen: "./imagenes/bazar/tabla-madera.jpg",
-        categoria: {
-            nombre: "Bazar",
-            id: "bazar"
-        },
-        precio: 16000
-    },
-    {
-        id: "vaso-whisky",
-        titulo: "Vaso Whisky",
-        imagen: "./imagenes/bazar/vaso-whisky.jpg",
-        categoria: {
-            nombre: "Bazar",
-            id: "bazar"
-        },
-        precio: 5000
-    },
-
-    // Office
-    {
-        id: "anotador-a4",
-        titulo: "Anotador A4",
-        imagen: "./imagenes/office/anotador-a4.jpg",
-        categoria: {
-            nombre: "Office",
-            id: "office"
-        },
-        precio: 6000
-    },
-    {
-        id: "anotador-a5",
-        titulo: "Anotador A5",
-        imagen: "./imagenes/office/anotador-a5.jpg",
-        categoria: {
-            nombre: "Office",
-            id: "office"
-        },
-        precio: 4000
-    },
-    {
-        id: "bandeja-grips",
-        titulo: "Bandeja Grips",
-        imagen: "./imagenes/office/bandeja-grips.jpg",
-        categoria: {
-            nombre: "Office",
-            id: "office"
-        },
-        precio: 8000
-    },
-    {
-        id: "cuaderno",
-        titulo: "Cuaderno",
-        imagen: "./imagenes/office/cuaderno.jpg",
-        categoria: {
-            nombre: "Office",
-            id: "office"
-        },
-        precio: 10000
-    },
-    {
-        id: "journals",
-        titulo: "Journals",
-        imagen: "./imagenes/office/journals.jpg",
-        categoria: {
-            nombre: "Office",
-            id: "office"
-        },
-        precio: 11000
-    },
-
-];
+fetch("./js/productos.json")
+.then(response => response.json())
+.then(data => {
+    productos = data;
+    cargarProductos(productos);
+})
 
 const contenedorProductos = document.querySelector("#contenedor-productos");
 const botonesCategorias = document.querySelectorAll(".boton-categoria");
@@ -265,6 +84,27 @@ if (productosEnCarritoLS) {
 
 
 function agregarAlCarrito(e) {
+    Toastify({
+  text: "Agregado al Carrito",
+  duration: 3000,
+  destination: "https://github.com/apvarun/toastify-js",
+  newWindow: true,
+  close: true,
+  gravity: "top", // `top` or `bottom`
+  position: "right", // `left`, `center` or `right`
+  stopOnFocus: true, // Prevents dismissing of toast on hover
+  style: {
+    background: "linear-gradient(to right, #7a776a, #aaa694)",
+    borderRadius: "2rem",
+    textTransform: "uppercase",
+    fontSize: "0.75rem",
+  },
+  offset: {
+    x: '1.5rem', // horizontal axis - can be a number or a string indicating unity. eg: '2em'
+    y: '1.5rem' // vertical axis - can be a number or a string indicating unity. eg: '2em'
+  },
+  onClick: function(){} // Callback after click
+}).showToast();
 
     const idBoton = e.currentTarget.id;
     const productoAgregado = productos.find(producto => producto.id === idBoton);
